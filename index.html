@@ -1,0 +1,768 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>EV ChargeGo - Professional Mobile EV Charging</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #10b981;
+            --primary-dark: #059669;
+            --secondary: #065f46;
+            --accent: #f0fdf4;
+            --dark: #1f2937;
+            --light: #f8fafc;
+            --shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
+            --shadow-lg: 0 25px 50px -12px rgba(0,0,0,0.25);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: linear-gradient(135deg, var(--accent) 0%, #ecfdf5 100%);
+            color: var(--dark);
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(20px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 1rem 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background: transparent;
+            border: 2px solid transparent;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        /* Main Container */
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            min-height: calc(100vh - 200px);
+        }
+
+        /* Page Content */
+        .page-content {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .page-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, rgba(16,185,129,0.1) 0%, rgba(6,95,70,0.1) 100%);
+            border-radius: 24px;
+            margin-bottom: 3rem;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: #6b7280;
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Card Components */
+        .card {
+            background: white;
+            border-radius: 24px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+            margin-bottom: 2rem;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .card h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 2rem;
+        }
+
+        .form-label {
+            display: block;
+            font-weight: 600;
+            color: var(--dark);
+            margin-bottom: 0.75rem;
+            font-size: 0.95rem;
+        }
+
+        .form-input, .form-select {
+            width: 100%;
+            padding: 1rem 1.25rem;
+            border: 2px solid #e5e7eb;
+            border-radius: 16px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: all 0.3s ease;
+            background: #fafbfc;
+        }
+
+        .form-input:focus, .form-select:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: white;
+            box-shadow: 0 0 0 4px rgba(16,185,129,0.1);
+            transform: translateY(-1px);
+        }
+
+        /* Buttons */
+        .btn {
+            width: 100%;
+            padding: 1.25rem;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            border-radius: 16px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .btn-secondary {
+            background: #6b7280;
+        }
+
+        .btn-small {
+            width: auto;
+            padding: 0.75rem 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        /* Status Cards */
+        .status-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .status-card {
+            background: linear-gradient(135deg, #fef3c7 0%, #fed7aa 100%);
+            padding: 1.5rem;
+            border-radius: 20px;
+            text-align: center;
+            border: none;
+        }
+
+        .status-card.eta {
+            background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+        }
+
+        .status-card.success {
+            background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+        }
+
+        /* Payment Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(10px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 24px;
+            padding: 2.5rem;
+            max-width: 500px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow-lg);
+        }
+
+        /* Map */
+        #tracking-map {
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            margin: 2rem 0;
+        }
+
+        /* Profile Grid */
+        .profile-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin: 2rem 0;
+        }
+
+        .profile-item {
+            background: linear-gradient(135deg, #f8fafc 0%, white 100%);
+            padding: 2rem;
+            border-radius: 20px;
+            border-left: 5px solid var(--primary);
+            box-shadow: var(--shadow);
+        }
+
+        .profile-label {
+            font-weight: 600;
+            color: var(--secondary);
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.5rem;
+        }
+
+        .profile-value {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-buttons {
+                flex-direction: column;
+                gap: 0.25rem;
+            }
+            .nav-btn {
+                justify-content: center;
+            }
+            .main-container {
+                padding: 1rem;
+            }
+            .card {
+                padding: 2rem 1.5rem;
+            }
+        }
+
+        /* Animations */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-bolt"></i>
+                EV ChargeGo
+            </div>
+            <div class="nav-buttons" id="navButtons">
+                <!-- Navigation buttons populated by JS -->
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-container">
+        <!-- Home Page -->
+        <section id="home-page" class="page-content active">
+            <div class="hero">
+                <h1>Charge Anywhere, Anytime</h1>
+                <p class="hero-subtitle">
+                    Professional mobile EV charging service. We bring the charging station to your vehicle.
+                </p>
+                <button class="btn" onclick="showPage('login')">
+                    <i class="fas fa-rocket"></i> Get Started
+                </button>
+            </div>
+            
+            <div class="status-grid">
+                <div class="status-card">
+                    <i class="fas fa-bolt" style="font-size:2rem;color:var(--primary);margin-bottom:1rem;"></i>
+                    <h3>Lightning Fast</h3>
+                    <p>Full charge in 30 mins</p>
+                </div>
+                <div class="status-card">
+                    <i class="fas fa-car" style="font-size:2rem;color:var(--primary);margin-bottom:1rem;"></i>
+                    <h3>We Come to You</h3>
+                    <p>No station hunting</p>
+                </div>
+                <div class="status-card">
+                    <i class="fas fa-shield-alt" style="font-size:2rem;color:var(--primary);margin-bottom:1rem;"></i>
+                    <h3>24/7 Service</h3>
+                    <p>Always available</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Login Page -->
+        <section id="login-page" class="page-content">
+            <div class="card">
+                <h2><i class="fas fa-sign-in-alt"></i> Welcome Back</h2>
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" class="form-input" id="login-email" placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-input" id="login-password" placeholder="••••••••">
+                </div>
+                <button class="btn" onclick="handleLogin()">
+                    <i class="fas fa-arrow-right"></i> Sign In
+                </button>
+                <p style="text-align:center;margin-top:1.5rem;color:#6b7280;">
+                    New customer? <button class="btn-secondary btn-small" onclick="showPage('signup')">Create Account</button>
+                </p>
+            </div>
+        </section>
+
+        <!-- Signup Page -->
+        <section id="signup-page" class="page-content">
+            <div class="card">
+                <h2><i class="fas fa-user-plus"></i> Create Account</h2>
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" class="form-input" id="signup-email" placeholder="your@email.com">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-input" id="signup-password" placeholder="••••••••">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Phone Number</label>
+                    <input type="tel" class="form-input" id="signup-phone" placeholder="+91 98765 43210">
+                </div>
+                <button class="btn" onclick="handleSignup()">
+                    <i class="fas fa-user-check"></i> Create Account
+                </button>
+                <p style="text-align:center;margin-top:1.5rem;color:#6b7280;">
+                    Already have account? <button class="btn-secondary btn-small" onclick="showPage('login')">Sign In</button>
+                </p>
+            </div>
+        </section>
+
+        <!-- Request Page -->
+        <section id="request-page" class="page-content">
+            <div class="card">
+                <h2><i class="fas fa-bolt"></i> Request Charging</h2>
+                <div class="form-group">
+                    <label class="form-label">Vehicle Type</label>
+                    <select class="form-select" id="vehicle-type">
+                        <option>Electric Car (Sedan/SUV)</option>
+                        <option>Electric Scooter</option>
+                        <option>Electric Bike</option>
+                        <option>Electric Rickshaw</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Current Battery Level</label>
+                    <input type="number" class="form-input" id="battery-level" placeholder="25" min="0" max="100">
+                    <small style="color:#6b7280;">Enter current battery percentage</small>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Current Location</label>
+                    <input type="text" class="form-input" id="request-location" placeholder="Street address or landmark">
+                    <small style="color:#6b7280;">We'll come to your exact location</small>
+                </div>
+                <button class="btn pulse" onclick="sendRequest()">
+                    <i class="fas fa-paper-plane"></i> Dispatch Charging Truck
+                </button>
+            </div>
+        </section>
+
+        <!-- Payment Page -->
+        <section id="payment-page" class="page-content">
+            <div class="card">
+                <h2><i class="fas fa-credit-card"></i> Secure Payment</h2>
+                <div class="status-grid">
+                    <div class="status-card success">
+                        <i class="fas fa-check-circle" style="font-size:2.5rem;color:#059669;"></i>
+                        <h3>Order Confirmed</h3>
+                        <p>Truck dispatched to your location</p>
+                    </div>
+                    <div class="status-card eta">
+                        <i class="fas fa-clock" style="font-size:2.5rem;color:var(--primary);"></i>
+                        <h3>ETA 12-15 mins</h3>
+                        <div style="font-size:1.2rem;font-weight:600;">₹450</div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Payment Method</label>
+                    <select class="form-select" id="payment-method">
+                        <option>UPI / PhonePe / GPay</option>
+                        <option>Credit/Debit Card</option>
+                        <option>Wallet</option>
+                    </select>
+                </div>
+                <div class="form-group" id="upi-group">
+                    <label class="form-label">UPI ID</label>
+                    <input type="text" class="form-input" id="upi-id" placeholder="user@paytm">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Amount</label>
+                    <div style="font-size:2rem;font-weight:700;color:var(--primary);">₹450</div>
+                    <small>Standard 30-min charge (25kWh)</small>
+                </div>
+                <button class="btn" onclick="confirmPayment()">
+                    <i class="fas fa-lock"></i> Pay ₹450 Now
+                </button>
+            </div>
+        </section>
+
+        <!-- Tracking Page -->
+        <section id="tracking-page" class="page-content">
+            <div class="card">
+                <h2><i class="fas fa-map-marker-alt"></i> Live Tracking</h2>
+                <div class="status-grid">
+                    <div class="status-card success">
+                        <i class="fas fa-truck"></i>
+                        <div style="font-size:2rem;margin:1rem 0;">En Route</div>
+                        <div style="font-weight:600;">ETA: 8 mins</div>
+                    </div>
+                    <div class="status-card">
+                        <div style="font-size:1.5rem;font-weight:700;">Battery: 28%</div>
+                        <div style="color:var(--primary);">Vehicle: Electric Car</div>
+                    </div>
+                </div>
+                <button class="btn btn-secondary" onclick="updateLocation()" style="margin-bottom:2rem;">
+                    <i class="fas fa-sync-alt"></i> Refresh Location
+                </button>
+                <div id="map-status" style="background:linear-gradient(135deg,#e0f2fe,#b9e6fc);padding:2rem;border-radius:20px;text-align:center;margin-bottom:2rem;">
+                    🔄 Getting your precise location...
+                </div>
+                <iframe id="tracking-map" style="display:none;width:100%;height:500px;border-radius:20px;box-shadow:var(--shadow);"></iframe>
+            </div>
+        </section>
+
+        <!-- Profile Page -->
+        <section id="profile-page" class="page-content">
+            <div class="card">
+                <h2><i class="fas fa-user"></i> Your Profile</h2>
+                <div class="profile-grid" id="profile-data">
+                    <!-- Dynamic content -->
+                </div>
+                <button class="btn btn-secondary" onclick="handleLogout()">
+                    <i class="fas fa-sign-out-alt"></i> Logout
+                </button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Payment Modal -->
+    <div class="modal" id="payment-modal">
+        <div class="modal-content">
+            <h2 style="margin-bottom:2rem;"><i class="fas fa-receipt"></i> Payment Successful!</h2>
+            <div style="text-align:center;padding:2rem;background:#d1fae5;border-radius:20px;margin-bottom:2rem;">
+                <i class="fas fa-check-circle" style="font-size:4rem;color:#059669;"></i>
+                <div style="font-size:2rem;font-weight:700;color:#059669;margin:1rem 0;">Payment Confirmed</div>
+                <div style="color:#6b7280;">Your charging truck is on the way!</div>
+            </div>
+            <div style="text-align:center;">
+                <button class="btn" onclick="closeModal()">Track My Truck</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Navigation
+        const pages = ['home', 'login', 'signup', 'request', 'payment', 'tracking', 'profile'];
+        
+        function initNav() {
+            const navButtons = document.getElementById('navButtons');
+            pages.forEach(page => {
+                const btn = document.createElement('button');
+                btn.className = 'nav-btn';
+                btn.innerHTML = getPageIcon(page) + ' ' + getPageTitle(page);
+                btn.onclick = () => showPage(page);
+                navButtons.appendChild(btn);
+            });
+        }
+
+        function getPageIcon(page) {
+            const icons = {
+                home: '🏠', login: '🔐', signup: '📝', request: '⚡', 
+                payment: '💳', tracking: '📍', profile: '👤'
+            };
+            return icons[page] || '📋';
+        }
+
+        function getPageTitle(page) {
+            const titles = {
+                home: 'Home', login: 'Login', signup: 'Sign Up', 
+                request: 'Request', payment: 'Payment', tracking: 'Track', profile: 'Profile'
+            };
+            return titles[page] || page;
+        }
+
+        function showPage(page) {
+            // Hide all pages
+            pages.forEach(p => {
+                document.getElementById(p + '-page')?.classList.remove('active');
+                document.querySelectorAll('.nav-btn').forEach((btn, i) => {
+                    if(i === pages.indexOf(page)) btn.classList.add('active');
+                    else btn.classList.remove('active');
+                });
+            });
+            
+            // Show selected page
+            const targetPage = document.getElementById(page + '-page');
+            if(targetPage) targetPage.classList.add('active');
+            
+            // Protect authenticated pages
+            if(['request', 'payment', 'tracking', 'profile'].includes(page) && !localStorage.userEmail) {
+                alert('⚠️ Please login first!');
+                showPage('login');
+                return;
+            }
+            
+            // Auto-fill login after signup
+            if(page === 'login' && localStorage.signupTempEmail) {
+                document.getElementById('login-email').value = localStorage.signupTempEmail;
+                delete localStorage.signupTempEmail;
+            }
+            
+            // Load profile data
+            if(page === 'profile') loadProfile();
+        }
+
+        // Auth Functions
+        function handleLogin() {
+            const email = document.getElementById('login-email').value.trim();
+            const password = document.getElementById('login-password').value.trim();
+            
+            if(!email || !password) {
+                alert('⚠️ Please enter email and password');
+                return;
+            }
+            
+            if(localStorage.userEmail === email && localStorage.userPass === password) {
+                alert('✅ Welcome back!');
+                showPage('home');
+            } else {
+                alert('❌ Invalid credentials');
+            }
+        }
+
+        function handleSignup() {
+            const email = document.getElementById('signup-email').value.trim();
+            const password = document.getElementById('signup-password').value.trim();
+            const phone = document.getElementById('signup-phone').value.trim();
+            
+            if(!email || !password || !phone) {
+                alert('⚠️ Please fill all fields');
+                return;
+            }
+            
+            localStorage.userEmail = email;
+            localStorage.userPass = password;
+            localStorage.userPhone = phone;
+            localStorage.signupTempEmail = email; // For auto-login
+            
+            alert('✅ Account created successfully!');
+            showPage('login');
+        }
+
+        function handleLogout() {
+            if(confirm('Logout from EV ChargeGo?')) {
+                localStorage.clear();
+                alert('👋 See you soon!');
+                showPage('home');
+            }
+        }
+
+        // Request Flow
+        function sendRequest() {
+            const vehicle = document.getElementById('vehicle-type').value;
+            const battery = document.getElementById('battery-level').value;
+            const location = document.getElementById('request-location').value;
+            
+            if(!battery || !location) {
+                alert('⚠️ Please fill battery level and location');
+                return;
+            }
+            
+            localStorage.vehicleType = vehicle;
+            localStorage.batteryLevel = battery;
+            localStorage.requestLocation = location;
+            
+            alert('✅ Charging truck dispatched!');
+            showPage('payment');
+        }
+
+        function confirmPayment() {
+            document.getElementById('payment-modal').classList.add('active');
+            setTimeout(() => {
+                closeModal();
+                showPage('tracking');
+            }, 2000);
+        }
+
+        function closeModal() {
+            document.getElementById('payment-modal').classList.remove('active');
+        }
+
+        // Tracking
+        function updateLocation() {
+            const status = document.getElementById('map-status');
+            status.innerHTML = '🔄 Locating charging truck...';
+            
+            if(navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    pos => {
+                        const lat = pos.coords.latitude;
+                        const lng = pos.coords.longitude;
+                        document.getElementById('tracking-map').src = 
+                            `https://www.google.com/maps/embed/v1/view?center=${lat},${lng}&zoom=15`;
+                        document.getElementById('tracking-map').style.display = 'block';
+                        status.innerHTML = `
+                            <div style="font-size:1.5rem;font-weight:700;margin-bottom:1rem;">
+                                📍 Your Location Found!
+                            </div>
+                            <div>${lat.toFixed(4)}, ${lng.toFixed(4)}</div>
+                            <div style="color:var(--primary);font-weight:600;">Truck arriving in 8 mins</div>
+                        `;
+                    },
+                    () => {
+                        status.innerHTML = `
+                            📍 Using backup location (Delhi)<br>
+                            <div style="color:var(--primary);font-weight:600;">Truck ETA: 15 mins</div>
+                        `;
+                        document.getElementById('tracking-map').src = 
+                            'https://www.google.com/maps/embed/v1/place?q=28.5355,77.3910&zoom=15';
+                        document.getElementById('tracking-map').style.display = 'block';
+                    }
+                );
+            }
+        }
+
+        // Profile
+        function loadProfile() {
+            const data = document.getElementById('profile-data');
+            data.innerHTML = `
+                <div class="profile-item">
+                    <div class="profile-label">Email</div>
+                    <div class="profile-value">${localStorage.userEmail || 'Not logged in'}</div>
+                </div>
+                <div class="profile-item">
+                    <div class="profile-label">Phone</div>
+                    <div class="profile-value">${localStorage.userPhone || 'Not set'}</div>
+                </div>
+                <div class="profile-item">
+                    <div class="profile-label">Vehicle Type</div>
+                    <div class="profile-value">${localStorage.vehicleType || 'Not set'}</div>
+                </div>
+                <div class="profile-item">
+                    <div class="profile-label">Last Request</div>
+                    <div class="profile-value">${localStorage.batteryLevel ? 
+                        `${localStorage.batteryLevel}% @ ${localStorage.requestLocation || 'Unknown'}` : 'No requests'}
+                    </div>
+                </div>
+            `;
+        }
+
+        // Initialize
+        initNav();
+    </script>
+</body>
+</html>

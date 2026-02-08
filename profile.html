@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+<link rel="stylesheet" href="css/style.css">
+<title>Profile</title>
+</head>
+
+<body>
+
+<div class="card">
+<h2>Profile</h2>
+
+<p>Email:
+<script>
+document.write(localStorage.userEmail||"None");
+</script>
+</p>
+
+<p>Location:
+<script>
+document.write(localStorage.location||"None");
+</script>
+</p>
+</div>
+
+</body>
+</html>
